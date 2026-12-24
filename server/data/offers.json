@@ -1,0 +1,64 @@
+{
+  "offers": [
+    {
+      "id": "ofr_discount_10",
+      "name": "Loyalty Discount 10%",
+      "type": "discount",
+      "discount_pct": 10,
+      "duration_months": 6,
+      "fixed_cost_inr": 150,
+      "effectiveness": 0.95,
+      "description": "10% off the monthly bill for 6 months; low-cost save for price-sensitive customers."
+    },
+    {
+      "id": "ofr_discount_20",
+      "name": "Win-Back Discount 20%",
+      "type": "discount",
+      "discount_pct": 20,
+      "duration_months": 6,
+      "fixed_cost_inr": 250,
+      "effectiveness": 1.15,
+      "description": "20% off for 6 months for customers with a recent bill shock."
+    },
+    {
+      "id": "ofr_data_boost",
+      "name": "Free Data Boost",
+      "type": "upgrade",
+      "discount_pct": 0,
+      "duration_months": 6,
+      "fixed_cost_inr": 420,
+      "effectiveness": 1.1,
+      "description": "Adds 15 GB/month of extra data at no charge for 6 months."
+    },
+    {
+      "id": "ofr_contract_upgrade",
+      "name": "Contract Upgrade + 15% Off",
+      "type": "upgrade",
+      "discount_pct": 15,
+      "duration_months": 12,
+      "fixed_cost_inr": 900,
+      "effectiveness": 1.3,
+      "description": "Move month-to-month customers to a one-year plan with 15% off for 12 months."
+    },
+    {
+      "id": "ofr_priority_support",
+      "name": "Priority Care Bundle",
+      "type": "bundle",
+      "discount_pct": 5,
+      "duration_months": 3,
+      "fixed_cost_inr": 320,
+      "effectiveness": 1.05,
+      "description": "5% off plus dedicated priority support queue for 3 months."
+    },
+    {
+      "id": "ofr_device_credit",
+      "name": "Device Upgrade Credit",
+      "type": "upgrade",
+      "discount_pct": 0,
+      "duration_months": 12,
+      "fixed_cost_inr": 1400,
+      "effectiveness": 1.25,
+      "description": "One-time INR 1,400 device upgrade credit on a 12-month renewal."
+    }
+  ]
+}

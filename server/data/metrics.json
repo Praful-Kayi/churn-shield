@@ -1,0 +1,693 @@
+{
+  "generated_at": "2026-12-24T04:46:29.030505+00:00",
+  "currency": "INR",
+  "dataset": {
+    "rows": 7043,
+    "columns": 37,
+    "churn_rate": 0.2499,
+    "historical_treatment_rate": 0.4873,
+    "avg_tenure_months": 28.9,
+    "avg_monthly_charges_inr": 942.0,
+    "avg_monthly_charges": 942.0,
+    "total_monthly_revenue_inr": 6632330.0,
+    "currency": "INR",
+    "tenure_range": [
+      0,
+      72
+    ],
+    "contract_counts": {
+      "Month-to-month": 3864,
+      "Two year": 1663,
+      "One year": 1516
+    },
+    "segments": {
+      "persuadable": 6060,
+      "sure_thing": 757,
+      "lost_cause": 23,
+      "sleeping_dog": 203
+    },
+    "risk_bands": {
+      "low": 2416,
+      "medium": 2811,
+      "high": 1533,
+      "critical": 283
+    },
+    "segment_definitions": {
+      "persuadable": "uplift >= 0.045: retention offer measurably reduces churn",
+      "sure_thing": "low risk, uplift < 0.045: would stay without an offer",
+      "lost_cause": "churn_prob >= 0.35 and no meaningful uplift",
+      "sleeping_dog": "uplift < -0.015: offer may backfire"
+    },
+    "unit_economics": {
+      "currency": "INR",
+      "horizon_months": 12,
+      "gross_margin": 0.65,
+      "clv_formula": "monthly_charges_inr * 12 * 0.65",
+      "uplift_formula": "P(retained | treated) - P(retained | control) via X-Learner"
+    },
+    "data_sources": {
+      "raw_csv": "ml/data/telco_churn.csv",
+      "generator": "ml/build_artifacts.py (synthetic panel on the IBM Telco Churn schema)"
+    }
+  },
+  "churn": {
+    "model": "GradientBoostingClassifier (depth 3, 240 trees, learning rate 0.05)",
+    "target": "churned (1 = customer left)",
+    "baseline_positive_rate": 0.2499,
+    "cv_pr_auc_mean": 0.4677,
+    "cv_pr_auc_std": 0.026,
+    "cv_pr_auc_folds": [
+      0.4931,
+      0.4679,
+      0.4651,
+      0.4211,
+      0.4915
+    ],
+    "cv_roc_auc_mean": 0.7388,
+    "holdout_pr_auc": 0.4648,
+    "holdout_roc_auc": 0.7204,
+    "pr_auc_lift_vs_base": 1.86,
+    "threshold_0_5": {
+      "precision": 0.562,
+      "recall": 0.368,
+      "f1": 0.445
+    },
+    "pr_curve": [
+      {
+        "recall": 1.0,
+        "precision": 0.25,
+        "threshold": 0.014
+      },
+      {
+        "recall": 0.995,
+        "precision": 0.255,
+        "threshold": 0.029
+      },
+      {
+        "recall": 0.986,
+        "precision": 0.26,
+        "threshold": 0.035
+      },
+      {
+        "recall": 0.986,
+        "precision": 0.267,
+        "threshold": 0.042
+      },
+      {
+        "recall": 0.975,
+        "precision": 0.271,
+        "threshold": 0.047
+      },
+      {
+        "recall": 0.973,
+        "precision": 0.279,
+        "threshold": 0.054
+      },
+      {
+        "recall": 0.959,
+        "precision": 0.283,
+        "threshold": 0.063
+      },
+      {
+        "recall": 0.955,
+        "precision": 0.291,
+        "threshold": 0.074
+      },
+      {
+        "recall": 0.952,
+        "precision": 0.299,
+        "threshold": 0.082
+      },
+      {
+        "recall": 0.941,
+        "precision": 0.306,
+        "threshold": 0.096
+      },
+      {
+        "recall": 0.925,
+        "precision": 0.311,
+        "threshold": 0.109
+      },
+      {
+        "recall": 0.905,
+        "precision": 0.315,
+        "threshold": 0.12
+      },
+      {
+        "recall": 0.889,
+        "precision": 0.32,
+        "threshold": 0.131
+      },
+      {
+        "recall": 0.875,
+        "precision": 0.328,
+        "threshold": 0.146
+      },
+      {
+        "recall": 0.866,
+        "precision": 0.337,
+        "threshold": 0.159
+      },
+      {
+        "recall": 0.839,
+        "precision": 0.34,
+        "threshold": 0.174
+      },
+      {
+        "recall": 0.816,
+        "precision": 0.346,
+        "threshold": 0.184
+      },
+      {
+        "recall": 0.795,
+        "precision": 0.352,
+        "threshold": 0.195
+      },
+      {
+        "recall": 0.764,
+        "precision": 0.354,
+        "threshold": 0.205
+      },
+      {
+        "recall": 0.732,
+        "precision": 0.356,
+        "threshold": 0.219
+      },
+      {
+        "recall": 0.702,
+        "precision": 0.36,
+        "threshold": 0.227
+      },
+      {
+        "recall": 0.689,
+        "precision": 0.373,
+        "threshold": 0.239
+      },
+      {
+        "recall": 0.657,
+        "precision": 0.376,
+        "threshold": 0.251
+      },
+      {
+        "recall": 0.627,
+        "precision": 0.382,
+        "threshold": 0.264
+      },
+      {
+        "recall": 0.602,
+        "precision": 0.391,
+        "threshold": 0.278
+      },
+      {
+        "recall": 0.582,
+        "precision": 0.404,
+        "threshold": 0.291
+      },
+      {
+        "recall": 0.557,
+        "precision": 0.417,
+        "threshold": 0.308
+      },
+      {
+        "recall": 0.525,
+        "precision": 0.426,
+        "threshold": 0.322
+      },
+      {
+        "recall": 0.486,
+        "precision": 0.431,
+        "threshold": 0.338
+      },
+      {
+        "recall": 0.464,
+        "precision": 0.451,
+        "threshold": 0.356
+      },
+      {
+        "recall": 0.441,
+        "precision": 0.477,
+        "threshold": 0.373
+      },
+      {
+        "recall": 0.407,
+        "precision": 0.494,
+        "threshold": 0.388
+      },
+      {
+        "recall": 0.364,
+        "precision": 0.505,
+        "threshold": 0.409
+      },
+      {
+        "recall": 0.327,
+        "precision": 0.531,
+        "threshold": 0.436
+      },
+      {
+        "recall": 0.286,
+        "precision": 0.558,
+        "threshold": 0.454
+      },
+      {
+        "recall": 0.232,
+        "precision": 0.564,
+        "threshold": 0.483
+      },
+      {
+        "recall": 0.177,
+        "precision": 0.574,
+        "threshold": 0.524
+      },
+      {
+        "recall": 0.132,
+        "precision": 0.637,
+        "threshold": 0.566
+      },
+      {
+        "recall": 0.073,
+        "precision": 0.696,
+        "threshold": 0.619
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0,
+        "threshold": 0.939
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "contract Month-to-month",
+        "importance": 0.2643
+      },
+      {
+        "feature": "tenure",
+        "importance": 0.1537
+      },
+      {
+        "feature": "support tickets",
+        "importance": 0.075
+      },
+      {
+        "feature": "monthly charges inr",
+        "importance": 0.0629
+      },
+      {
+        "feature": "total charges inr",
+        "importance": 0.0604
+      },
+      {
+        "feature": "bill shock pct",
+        "importance": 0.0476
+      },
+      {
+        "feature": "nps",
+        "importance": 0.0464
+      },
+      {
+        "feature": "last contact days",
+        "importance": 0.043
+      },
+      {
+        "feature": "voice minutes",
+        "importance": 0.0341
+      },
+      {
+        "feature": "gb used",
+        "importance": 0.029
+      },
+      {
+        "feature": "contract Two year",
+        "importance": 0.028
+      },
+      {
+        "feature": "app logins",
+        "importance": 0.0246
+      },
+      {
+        "feature": "contract One year",
+        "importance": 0.0228
+      },
+      {
+        "feature": "sms count",
+        "importance": 0.0213
+      }
+    ],
+    "train_rows": 5282,
+    "test_rows": 1761
+  },
+  "uplift": {
+    "treatment": "historical_treated (randomised retention offer exposure)",
+    "outcome": "retained (1 = customer stayed)",
+    "x_learner": {
+      "model": "X-Learner (propensity LR + 4 GBM learners)",
+      "auuc_per_1000": 46.8,
+      "qini_coefficient_per_1000": 18.61,
+      "qini_total": 119.2,
+      "qini_curve": [
+        {
+          "fraction": 0.0005,
+          "qini": 1.0,
+          "random": 0.1
+        },
+        {
+          "fraction": 0.0421,
+          "qini": 17.5,
+          "random": 5.0
+        },
+        {
+          "fraction": 0.0838,
+          "qini": 29.8,
+          "random": 10.0
+        },
+        {
+          "fraction": 0.1254,
+          "qini": 49.5,
+          "random": 14.9
+        },
+        {
+          "fraction": 0.1671,
+          "qini": 59.0,
+          "random": 19.9
+        },
+        {
+          "fraction": 0.2087,
+          "qini": 67.2,
+          "random": 24.9
+        },
+        {
+          "fraction": 0.2504,
+          "qini": 73.4,
+          "random": 29.8
+        },
+        {
+          "fraction": 0.292,
+          "qini": 78.6,
+          "random": 34.8
+        },
+        {
+          "fraction": 0.3336,
+          "qini": 93.4,
+          "random": 39.8
+        },
+        {
+          "fraction": 0.3753,
+          "qini": 101.1,
+          "random": 44.7
+        },
+        {
+          "fraction": 0.4169,
+          "qini": 106.7,
+          "random": 49.7
+        },
+        {
+          "fraction": 0.4586,
+          "qini": 102.7,
+          "random": 54.6
+        },
+        {
+          "fraction": 0.5002,
+          "qini": 113.4,
+          "random": 59.6
+        },
+        {
+          "fraction": 0.5419,
+          "qini": 118.0,
+          "random": 64.6
+        },
+        {
+          "fraction": 0.5835,
+          "qini": 126.0,
+          "random": 69.5
+        },
+        {
+          "fraction": 0.6252,
+          "qini": 137.8,
+          "random": 74.5
+        },
+        {
+          "fraction": 0.6668,
+          "qini": 131.2,
+          "random": 79.5
+        },
+        {
+          "fraction": 0.7085,
+          "qini": 133.2,
+          "random": 84.4
+        },
+        {
+          "fraction": 0.7501,
+          "qini": 131.4,
+          "random": 89.4
+        },
+        {
+          "fraction": 0.7918,
+          "qini": 129.1,
+          "random": 94.3
+        },
+        {
+          "fraction": 0.8334,
+          "qini": 130.3,
+          "random": 99.3
+        },
+        {
+          "fraction": 0.8751,
+          "qini": 131.7,
+          "random": 104.3
+        },
+        {
+          "fraction": 0.9167,
+          "qini": 126.7,
+          "random": 109.2
+        },
+        {
+          "fraction": 0.9584,
+          "qini": 124.8,
+          "random": 114.2
+        },
+        {
+          "fraction": 1.0,
+          "qini": 119.2,
+          "random": 119.2
+        }
+      ]
+    },
+    "two_model": {
+      "model": "Two-Model T-Learner (separate GBM per arm)",
+      "auuc_per_1000": 44.96,
+      "qini_coefficient_per_1000": 16.76,
+      "qini_total": 119.2,
+      "qini_curve": [
+        {
+          "fraction": 0.0005,
+          "qini": 0.0,
+          "random": 0.1
+        },
+        {
+          "fraction": 0.0421,
+          "qini": 19.1,
+          "random": 5.0
+        },
+        {
+          "fraction": 0.0838,
+          "qini": 21.5,
+          "random": 10.0
+        },
+        {
+          "fraction": 0.1254,
+          "qini": 29.5,
+          "random": 14.9
+        },
+        {
+          "fraction": 0.1671,
+          "qini": 44.2,
+          "random": 19.9
+        },
+        {
+          "fraction": 0.2087,
+          "qini": 57.1,
+          "random": 24.9
+        },
+        {
+          "fraction": 0.2504,
+          "qini": 65.1,
+          "random": 29.8
+        },
+        {
+          "fraction": 0.292,
+          "qini": 73.5,
+          "random": 34.8
+        },
+        {
+          "fraction": 0.3336,
+          "qini": 89.4,
+          "random": 39.8
+        },
+        {
+          "fraction": 0.3753,
+          "qini": 92.0,
+          "random": 44.7
+        },
+        {
+          "fraction": 0.4169,
+          "qini": 99.8,
+          "random": 49.7
+        },
+        {
+          "fraction": 0.4586,
+          "qini": 108.6,
+          "random": 54.6
+        },
+        {
+          "fraction": 0.5002,
+          "qini": 118.2,
+          "random": 59.6
+        },
+        {
+          "fraction": 0.5419,
+          "qini": 130.9,
+          "random": 64.6
+        },
+        {
+          "fraction": 0.5835,
+          "qini": 130.8,
+          "random": 69.5
+        },
+        {
+          "fraction": 0.6252,
+          "qini": 135.0,
+          "random": 74.5
+        },
+        {
+          "fraction": 0.6668,
+          "qini": 127.8,
+          "random": 79.5
+        },
+        {
+          "fraction": 0.7085,
+          "qini": 130.7,
+          "random": 84.4
+        },
+        {
+          "fraction": 0.7501,
+          "qini": 125.5,
+          "random": 89.4
+        },
+        {
+          "fraction": 0.7918,
+          "qini": 123.6,
+          "random": 94.3
+        },
+        {
+          "fraction": 0.8334,
+          "qini": 125.4,
+          "random": 99.3
+        },
+        {
+          "fraction": 0.8751,
+          "qini": 122.4,
+          "random": 104.3
+        },
+        {
+          "fraction": 0.9167,
+          "qini": 123.6,
+          "random": 109.2
+        },
+        {
+          "fraction": 0.9584,
+          "qini": 121.5,
+          "random": 114.2
+        },
+        {
+          "fraction": 1.0,
+          "qini": 119.2,
+          "random": 119.2
+        }
+      ]
+    },
+    "selected_model": "x_learner",
+    "holdout_rows": 2113,
+    "decile_lift": [
+      {
+        "decile": 1,
+        "predicted_uplift": 0.3769,
+        "treated_retention": 0.6532,
+        "control_retention": 0.3448,
+        "observed_lift": 0.3084,
+        "n": 211
+      },
+      {
+        "decile": 2,
+        "predicted_uplift": 0.2961,
+        "treated_retention": 0.6803,
+        "control_retention": 0.4607,
+        "observed_lift": 0.2197,
+        "n": 211
+      },
+      {
+        "decile": 3,
+        "predicted_uplift": 0.2514,
+        "treated_retention": 0.7789,
+        "control_retention": 0.5431,
+        "observed_lift": 0.2358,
+        "n": 211
+      },
+      {
+        "decile": 4,
+        "predicted_uplift": 0.2178,
+        "treated_retention": 0.839,
+        "control_retention": 0.6559,
+        "observed_lift": 0.1831,
+        "n": 211
+      },
+      {
+        "decile": 5,
+        "predicted_uplift": 0.1823,
+        "treated_retention": 0.7961,
+        "control_retention": 0.6852,
+        "observed_lift": 0.1109,
+        "n": 211
+      },
+      {
+        "decile": 6,
+        "predicted_uplift": 0.1483,
+        "treated_retention": 0.8288,
+        "control_retention": 0.66,
+        "observed_lift": 0.1688,
+        "n": 211
+      },
+      {
+        "decile": 7,
+        "predicted_uplift": 0.1169,
+        "treated_retention": 0.8804,
+        "control_retention": 0.7731,
+        "observed_lift": 0.1073,
+        "n": 211
+      },
+      {
+        "decile": 8,
+        "predicted_uplift": 0.0839,
+        "treated_retention": 0.9011,
+        "control_retention": 0.85,
+        "observed_lift": 0.0511,
+        "n": 211
+      },
+      {
+        "decile": 9,
+        "predicted_uplift": 0.0504,
+        "treated_retention": 0.8736,
+        "control_retention": 0.8306,
+        "observed_lift": 0.0429,
+        "n": 211
+      },
+      {
+        "decile": 10,
+        "predicted_uplift": -0.0028,
+        "treated_retention": 0.9651,
+        "control_retention": 0.9375,
+        "observed_lift": 0.0276,
+        "n": 214
+      }
+    ]
+  },
+  "cv_oof_pr_auc": 0.4646
+}
